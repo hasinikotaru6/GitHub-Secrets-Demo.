@@ -1,0 +1,25 @@
+name: GitHub Secrets Demo
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  secret-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Access Secret
+        env:
+          MY_SECRET: ${{ secrets.MY_SECRET }}
+        run: |
+          echo "Secret accessed successfully"
+          if [ -n "$MY_SECRET" ]; then
+            echo "Secret is available"
+          else
+            echo "Secret is missing"
+            exit 1
+          fi
